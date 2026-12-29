@@ -1,0 +1,1 @@
+-- Schema for sqlc. Updated with every Goose migration (see docs/design/06-data-storage.md).
