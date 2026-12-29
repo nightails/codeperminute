@@ -58,7 +58,7 @@ Run `codeperminute --help` or `codeperminute <command> --help` for all options.
 |------|-------------|
 | `--config <path>` | Use a specific config file |
 | `--no-save` | Do not record the result |
-| `--verbose` | Show detailed output |
+| `--verbose` | Write debug messages to the log file |
 
 ## 📊 Metrics
 
@@ -78,6 +78,8 @@ CodePerMinute reads an optional config file at `~/.config/codeperminute/config.y
 Configurable options include the default language and difficulty, the database path, whether results are saved, the color theme, and whether live WPM is shown.
 
 Your data is stored locally in `$XDG_DATA_HOME/codeperminute/codeperminute.db` (or `~/.local/share/codeperminute/` if `XDG_DATA_HOME` is not set). Nothing is sent over the network.
+
+Diagnostic logs are written to `$XDG_STATE_HOME/codeperminute/codeperminute.log` (or `~/.local/state/codeperminute/`). Logs record events and errors, never what you type. Set `log_level` to `info` or `debug` for more detail, or run with `--verbose` for one session.
 
 ## 🗺️ Roadmap
 

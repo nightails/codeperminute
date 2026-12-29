@@ -70,7 +70,7 @@ Notes on the layout:
 
 - After the screen is shown, the result is saved to history as one transaction.
 - Saving happens unless `--no-save` was passed or `save_results` is false in the [configuration](09-configuration.md).
-- If the save fails, the screen shows a warning line with the error. The result stays visible, and the user can still choose an action. The program does not exit on a save error.
+- If the save fails, the screen shows a warning line with the error and the save failure is logged (see [logging](10-logging.md#6-events)). The result stays visible, and the user can still choose an action. The program does not exit on a save error.
 - Incomplete timed sessions are saved with `completed = false`, so they are not counted as finished challenges in the stats.
 
 ## 7. Model

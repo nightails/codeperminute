@@ -87,7 +87,7 @@ codeperminute db migrate [up|down|status]  # manage database schema (Goose)
 codeperminute version
 ```
 
-Global flags: `--config <path>`, `--no-save` (do not record results), `--verbose`.
+Global flags: `--config <path>`, `--no-save` (do not record results), `--verbose` (debug-level logging to the log file).
 
 ### 4.6 Configuration
 - Optional config file (e.g., `~/.config/codeperminute/config.yaml`), overridable by flags and environment variables prefixed with `CPM_`.
@@ -133,6 +133,7 @@ codeperminute/
 │   │   │   └── attempts.sql
 │   │   └── db/                 # sqlc-generated Go code (committed, do not edit)
 │   ├── history/                # Repository interface and SQLite implementation
+│   ├── logging/                # slog setup, log file location, rotation, no-op fallback
 │   ├── config/                 # Config loading (file, env, flags)
 │   └── tui/                    # Bubble Tea models: menu, typing, results, stats
 │       ├── menu.go
@@ -170,6 +171,7 @@ codeperminute/
 - `github.com/pressly/goose/v3`: database migrations, with SQL files embedded via `embed.FS`.
 - `sqlc` (code generator, dev tool only, not a runtime dependency): generates type-safe Go from `queries/*.sql`.
 - `encoding/json` (standard library): challenge parsing.
+- `log/slog` (standard library): diagnostic logging to a file. Design in [logging](../design/10-logging.md).
 - `github.com/spf13/viper` (optional): config layering. Can be skipped in favor of a small custom loader to keep dependencies low.
 - `github.com/stretchr/testify` (`assert`, `require`, `suite` where useful): test assertions and setup/teardown. Tests still use the standard `testing` package as the runner.
 
@@ -221,6 +223,7 @@ Each phase ends with a working, demonstrable state.
 ### Phase 0: Project setup (0.5 day)
 - Create `go.mod` with module path `github.com/nightails/codeperminute` and the Go version installed on the development machine (currently go1.27.5), `main.go`, and empty package directories. The GitHub remote does not exist yet and must be created before the first push.
 - Add Cobra root command with `version` and a placeholder `start`.
+- Add `internal/logging` with `slog`, writing to the platform log file. Wire `--verbose` and the `log_level` setting. Add panic recovery in the root command that logs the stack trace and prints the log path. See [logging](../design/10-logging.md).
 - Add `sqlc.yaml` (engine `sqlite`, schema from `internal/store/schema.sql`, queries from `internal/store/queries`, output to `internal/store/db`).
 - Add a `Makefile` or `justfile` with `build`, `test`, `lint`, `run`, `generate` (runs `sqlc generate`), and `migrate`.
 - Pin the sqlc and goose tool versions (Go `tool` directive or a `tools.go` file) so every developer generates identical code.

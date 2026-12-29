@@ -35,6 +35,7 @@ Configuration lets the user change defaults without passing flags every time. It
 | `save_results` | bool | `true` | Save results to history after each session |
 | `theme` | string | `default` | One of `default`, `high-contrast`, `no-color` |
 | `show_live_wpm` | bool | `true` | Show WPM and CPM during typing |
+| `log_level` | string | `warn` | Log file level: `debug`, `info`, `warn`, or `error`. `--verbose` overrides it for one run. See [logging](10-logging.md#5-levels-and-controls). |
 
 Config keys use `snake_case`. These are the names used in the file, the environment, and the `config` output.
 
@@ -87,10 +88,12 @@ default_difficulty  medium                                  file
 save_results        false                                   env (CPM_SAVE_RESULTS)
 theme               default                                 default
 db_path             /home/user/.local/share/.../codeperminute.db   default
+log_level           warn                                    default
+log_file            /home/user/.local/state/.../codeperminute.log  default
 config file         /home/user/.config/codeperminute/config.yaml   (found)
 ```
 
-- Shows every key, its effective value, and where that value came from.
+- Shows every key, its effective value, and where that value came from. `log_file` is derived from the platform rules in [logging](10-logging.md#4-location) and is shown for reference, not as a setting.
 - `--json` outputs the same data.
 - The command does not change any settings. Editing is done in the file or with environment variables.
 

@@ -87,7 +87,7 @@ See [data storage](06-data-storage.md#6-migrations-goose).
 |------|-------------|
 | `--config <path>` | Use this config file instead of the default location |
 | `--no-save` | Do not record results for this run |
-| `--verbose` | Print extra diagnostic output to stderr |
+| `--verbose` | Write debug-level messages to the log file. Nothing extra is printed to the terminal. See [logging](10-logging.md#5-levels-and-controls). |
 | `--help`, `-h` | Show help for the command |
 
 Global flags apply to every command. `--no-save` has no effect on commands that do not save.
@@ -121,10 +121,10 @@ Each command file:
 
 1. Declares the command and its flags.
 2. Validates arguments and returns usage errors.
-3. Builds dependencies (config, store, catalog) through a shared `app` value.
+3. Builds dependencies (config, logger, store, catalog) through a shared `app` value.
 4. Calls one function in `internal/` and prints the result.
 
-Dependencies are created in `root.go`'s `PersistentPreRunE`, so each command receives the same config and database handle.
+Dependencies are created in `root.go`'s `PersistentPreRunE`, so each command receives the same config, logger, and database handle. The logger is closed in `PersistentPostRunE`. Panics are recovered in the root command (see [logging](10-logging.md#8-panics)).
 
 ## 7. Version
 
@@ -136,7 +136,8 @@ Dependencies are created in `root.go`'s `PersistentPreRunE`, so each command rec
 
 - Errors go to stderr. Normal output goes to stdout, so commands can be piped.
 - Error messages are one line, starting with the command name, for example: `codeperminute: start: unknown difficulty "hardest"`.
-- Stack traces are not printed unless `--verbose` is set.
+- Stack traces are never printed to the terminal. They go to the log file (see [logging](10-logging.md#8-panics)).
+- Errors that come from a failed operation are also logged at ERROR level.
 
 ## 9. Edge cases
 

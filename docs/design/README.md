@@ -13,6 +13,7 @@ These documents describe how each planned feature will work, in enough detail to
 | 7 | [History and statistics](07-history-and-stats.md) | Attempt records, stats, and the `history` and `stats` commands |
 | 8 | [Command-line interface](08-cli.md) | Cobra command tree, flags, exit codes, and error output |
 | 9 | [Configuration](09-configuration.md) | Config file, environment variables, precedence, and themes |
+| 10 | [Logging](10-logging.md) | Diagnostic log file, levels, logged events, and panic handling |
 
 ## Conventions
 
