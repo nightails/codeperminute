@@ -233,6 +233,11 @@ Each phase ends with a working, demonstrable state.
 
 **Exit criteria:** `go build` produces a binary; `codeperminute version` prints a version; CI is green.
 
+**Phase 0 notes:**
+- sqlc refuses to generate with no queries, so `internal/store/queries/ping.sql` is a placeholder. Phase 5 replaces it with the real queries.
+- `make migrate` calls `codeperminute db migrate`, which is added in Phase 5. Until then it fails with an unknown-command error.
+- `--config` and `--no-save` are accepted as global flags in Phase 0 but have no effect until Phases 6 and 5.
+
 ### Phase 1: Challenge model and loader (1 day)
 - Define `Challenge` and difficulty enum.
 - Implement loader that reads embedded JSON files.
