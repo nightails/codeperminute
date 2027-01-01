@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "challenges": [
+    {
+      "id": "go-struct-literal",
+      "language": "go",
+      "category": "syntax",
+      "difficulty": "easy",
+      "title": "Struct literal",
+      "text": "type Point struct {\n\tX int\n\tY int\n}\n\nfunc NewPoint(x, y int) Point {\n\treturn Point{X: x, Y: y}\n}"
+    },
+    {
+      "id": "go-defer-close",
+      "language": "go",
+      "category": "syntax",
+      "difficulty": "easy",
+      "title": "Deferred close",
+      "text": "func ReadAll(path string) ([]byte, error) {\n\tf, err := os.Open(path)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tdefer f.Close()\n\treturn io.ReadAll(f)\n}"
+    },
+    {
+      "id": "go-closure-counter",
+      "language": "go",
+      "category": "syntax",
+      "difficulty": "medium",
+      "title": "Closure counter",
+      "text": "func counter() func() int {\n\tcount := 0\n\treturn func() int {\n\t\tcount++\n\t\treturn count\n\t}\n}\n\nfunc main() {\n\tnext := counter()\n\tfmt.Println(next(), next(), next())\n}"
+    }
+  ]
+}

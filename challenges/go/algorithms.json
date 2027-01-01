@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "challenges": [
+    {
+      "id": "go-binary-search",
+      "language": "go",
+      "category": "algorithms",
+      "difficulty": "medium",
+      "title": "Binary search",
+      "text": "func binarySearch(nums []int, target int) int {\n\tlo, hi := 0, len(nums)-1\n\tfor lo <= hi {\n\t\tmid := lo + (hi-lo)/2\n\t\tswitch {\n\t\tcase nums[mid] == target:\n\t\t\treturn mid\n\t\tcase nums[mid] < target:\n\t\t\tlo = mid + 1\n\t\tdefault:\n\t\t\thi = mid - 1\n\t\t}\n\t}\n\treturn -1\n}"
+    },
+    {
+      "id": "go-bubble-sort",
+      "language": "go",
+      "category": "algorithms",
+      "difficulty": "medium",
+      "title": "Bubble sort",
+      "text": "func bubbleSort(nums []int) {\n\tfor i := 0; i < len(nums)-1; i++ {\n\t\tswapped := false\n\t\tfor j := 0; j < len(nums)-1-i; j++ {\n\t\t\tif nums[j] > nums[j+1] {\n\t\t\t\tnums[j], nums[j+1] = nums[j+1], nums[j]\n\t\t\t\tswapped = true\n\t\t\t}\n\t\t}\n\t\tif !swapped {\n\t\t\treturn\n\t\t}\n\t}\n}"
+    },
+    {
+      "id": "go-memoize",
+      "language": "go",
+      "category": "algorithms",
+      "difficulty": "hard",
+      "title": "Memoized function",
+      "text": "type Memo[K comparable, V any] struct {\n\tmu    sync.RWMutex\n\tcache map[K]V\n\tfn    func(K) V\n}\n\nfunc NewMemo[K comparable, V any](fn func(K) V) *Memo[K, V] {\n\treturn &Memo[K, V]{\n\t\tcache: make(map[K]V),\n\t\tfn:    fn,\n\t}\n}\n\nfunc (m *Memo[K, V]) Get(key K) V {\n\tm.mu.RLock()\n\tvalue, ok := m.cache[key]\n\tm.mu.RUnlock()\n\tif ok {\n\t\treturn value\n\t}\n\tm.mu.Lock()\n\tdefer m.mu.Unlock()\n\tif value, ok := m.cache[key]; ok {\n\t\treturn value\n\t}\n\tvalue = m.fn(key)\n\tm.cache[key] = value\n\treturn value\n}\n\nfunc fibMemo(n int) int {\n\tvar fib func(int) int\n\tmemo := NewMemo(func(x int) int {\n\t\tif x < 2 {\n\t\t\treturn x\n\t\t}\n\t\treturn fib(x-1) + fib(x-2)\n\t})\n\tfib = memo.Get\n\treturn memo.Get(n)\n}"
+    }
+  ]
+}

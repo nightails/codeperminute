@@ -1,6 +1,6 @@
 # Design: Challenges
 
-**Status:** Proposed
+**Status:** Implemented
 **Plan reference:** Phase 1 and Phase 7, sections 4.3 and 12 of the [development plan](../plans/DEVELOPMENT_PLAN.md)
 **Package:** `internal/challenge`, data in `challenges/go/`
 **Depends on:** nothing

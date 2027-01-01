@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "challenges": [
+    {
+      "id": "go-mutex-counter",
+      "language": "go",
+      "category": "concurrency",
+      "difficulty": "easy",
+      "title": "Mutex-protected counter",
+      "text": "type Counter struct {\n\tmu    sync.Mutex\n\tvalue int\n}\n\nfunc (c *Counter) Inc() {\n\tc.mu.Lock()\n\tdefer c.mu.Unlock()\n\tc.value++\n}"
+    },
+    {
+      "id": "go-select-timeout",
+      "language": "go",
+      "category": "concurrency",
+      "difficulty": "medium",
+      "title": "Select with timeout",
+      "text": "func receive(ch <-chan int, timeout time.Duration) (int, bool) {\n\tselect {\n\tcase value := <-ch:\n\t\treturn value, true\n\tcase <-time.After(timeout):\n\t\treturn 0, false\n\t}\n}"
+    },
+    {
+      "id": "go-worker-pool",
+      "language": "go",
+      "category": "concurrency",
+      "difficulty": "hard",
+      "title": "Worker pool",
+      "text": "type Job struct {\n\tID    int\n\tValue int\n}\n\ntype Result struct {\n\tID    int\n\tValue int\n\tErr   error\n}\n\nfunc RunJobs(ctx context.Context, jobs []Job, workers int) []Result {\n\tjobCh := make(chan Job)\n\tresultCh := make(chan Result, len(jobs))\n\tvar wg sync.WaitGroup\n\tfor i := 0; i < workers; i++ {\n\t\twg.Add(1)\n\t\tgo func() {\n\t\t\tdefer wg.Done()\n\t\t\tfor job := range jobCh {\n\t\t\t\tselect {\n\t\t\t\tcase <-ctx.Done():\n\t\t\t\t\tresultCh <- Result{ID: job.ID, Err: ctx.Err()}\n\t\t\t\tdefault:\n\t\t\t\t\tresultCh <- Result{ID: job.ID, Value: job.Value * job.Value}\n\t\t\t\t}\n\t\t\t}\n\t\t}()\n\t}\n\tgo func() {\n\t\tdefer close(jobCh)\n\t\tfor _, job := range jobs {\n\t\t\tselect {\n\t\t\tcase jobCh <- job:\n\t\t\tcase <-ctx.Done():\n\t\t\t\treturn\n\t\t\t}\n\t\t}\n\t}()\n\tgo func() {\n\t\twg.Wait()\n\t\tclose(resultCh)\n\t}()\n\tresults := make([]Result, 0, len(jobs))\n\tfor result := range resultCh {\n\t\tresults = append(results, result)\n\t}\n\tsort.Slice(results, func(i, j int) bool {\n\t\treturn results[i].ID < results[j].ID\n\t})\n\treturn results\n}"
+    }
+  ]
+}

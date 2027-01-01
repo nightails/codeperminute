@@ -7,6 +7,8 @@ import (
 	"os"
 	"runtime/debug"
 
+	"github.com/nightails/codeperminute/challenges"
+	"github.com/nightails/codeperminute/internal/challenge"
 	"github.com/nightails/codeperminute/internal/logging"
 	"github.com/spf13/cobra"
 )
@@ -27,6 +29,7 @@ var (
 	logger   = slog.New(slog.DiscardHandler)
 	logPath  string
 	closeLog = func() {}
+	catalog  *challenge.Catalog
 )
 
 type usageError struct {
@@ -55,7 +58,7 @@ var rootCmd = &cobra.Command{
 	SilenceErrors: true,
 	PersistentPreRunE: func(cmd *cobra.Command, args []string) error {
 		setupLogging()
-		return nil
+		return loadCatalog()
 	},
 	RunE: func(cmd *cobra.Command, args []string) error {
 		return cmd.Help()
@@ -71,7 +74,23 @@ func init() {
 	rootCmd.PersistentFlags().BoolVar(&noSave, "no-save", false, "do not record results for this run")
 	rootCmd.PersistentFlags().BoolVar(&verbose, "verbose", false, "write debug-level messages to the log file")
 
-	rootCmd.AddCommand(startCmd, versionCmd)
+	rootCmd.AddCommand(startCmd, versionCmd, challengesCmd)
+}
+
+func loadCatalog() error {
+	cat, err := challenge.Load(challenges.FS)
+	if err != nil {
+		var ve *challenge.ValidationError
+		if errors.As(err, &ve) {
+			logger.Error("challenge file invalid",
+				"file", ve.File, "challenge_id", ve.ChallengeID, "error", err)
+		}
+		return err
+	}
+	catalog = cat
+	logger.Debug("challenge catalog loaded",
+		"files", cat.FileCount(), "challenges", len(cat.All()))
+	return nil
 }
 
 // Execute runs the CLI and returns the process exit code.

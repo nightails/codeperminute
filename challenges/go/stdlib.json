@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "challenges": [
+    {
+      "id": "go-http-get",
+      "language": "go",
+      "category": "stdlib",
+      "difficulty": "easy",
+      "title": "HTTP GET request",
+      "text": "func get(u string) ([]byte, error) {\n\tr, err := http.Get(u)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tdefer r.Body.Close()\n\treturn io.ReadAll(r.Body)\n}"
+    },
+    {
+      "id": "go-read-file",
+      "language": "go",
+      "category": "stdlib",
+      "difficulty": "easy",
+      "title": "Read a file",
+      "text": "func read(path string) (string, error) {\n\tdata, err := os.ReadFile(path)\n\tif err != nil {\n\t\treturn \"\", err\n\t}\n\treturn string(data), nil\n}"
+    },
+    {
+      "id": "go-json-unmarshal",
+      "language": "go",
+      "category": "stdlib",
+      "difficulty": "medium",
+      "title": "Unmarshal JSON",
+      "text": "type User struct {\n\tName  string `json:\"name\"`\n\tEmail string `json:\"email\"`\n}\n\nfunc ParseUser(data []byte) (User, error) {\n\tvar user User\n\tif err := json.Unmarshal(data, &user); err != nil {\n\t\treturn User{}, fmt.Errorf(\"parse user: %w\", err)\n\t}\n\treturn user, nil\n}"
+    }
+  ]
+}

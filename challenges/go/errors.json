@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "challenges": [
+    {
+      "id": "go-errors-is",
+      "language": "go",
+      "category": "errors",
+      "difficulty": "easy",
+      "title": "Check wrapped error with errors.Is",
+      "text": "func load(path string) error {\n\t_, err := os.Open(path)\n\tif errors.Is(err, os.ErrNotExist) {\n\t\treturn fmt.Errorf(\"missing %s\", path)\n\t}\n\treturn err\n}"
+    },
+    {
+      "id": "go-error-wrap",
+      "language": "go",
+      "category": "errors",
+      "difficulty": "medium",
+      "title": "Wrap an error with context",
+      "text": "var ErrConfig = errors.New(\"config not found\")\n\nfunc LoadConfig(path string) ([]byte, error) {\n\tdata, err := os.ReadFile(path)\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"load config %q: %w\", path, err)\n\t}\n\tif len(data) == 0 {\n\t\treturn nil, fmt.Errorf(\"load config %q: %w\", path, ErrConfig)\n\t}\n\treturn data, nil\n}"
+    },
+    {
+      "id": "go-custom-error",
+      "language": "go",
+      "category": "errors",
+      "difficulty": "medium",
+      "title": "Custom error type",
+      "text": "type ValidationError struct {\n\tField string\n\tValue string\n}\n\nfunc (e *ValidationError) Error() string {\n\treturn fmt.Sprintf(\"invalid %s: %q\", e.Field, e.Value)\n}\n\nfunc validate(name string) error {\n\tif name == \"\" {\n\t\treturn &ValidationError{Field: \"name\", Value: name}\n\t}\n\treturn nil\n}"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "challenges": [
+    {
+      "id": "go-factorial-recursive",
+      "language": "go",
+      "category": "recursion",
+      "difficulty": "easy",
+      "title": "Recursive factorial",
+      "text": "func factorial(n int) int {\n\tif n <= 1 {\n\t\treturn 1\n\t}\n\treturn n * factorial(n-1)\n}"
+    },
+    {
+      "id": "go-fib-recursive",
+      "language": "go",
+      "category": "recursion",
+      "difficulty": "medium",
+      "title": "Recursive fibonacci",
+      "text": "func fib(n int) int {\n\tmemo := map[int]int{0: 0, 1: 1}\n\tvar f func(int) int\n\tf = func(x int) int {\n\t\tif v, ok := memo[x]; ok {\n\t\t\treturn v\n\t\t}\n\t\tmemo[x] = f(x-1) + f(x-2)\n\t\treturn memo[x]\n\t}\n\treturn f(n)\n}"
+    },
+    {
+      "id": "go-tree-walk",
+      "language": "go",
+      "category": "recursion",
+      "difficulty": "medium",
+      "title": "Depth-first tree walk",
+      "text": "type Node struct {\n\tValue int\n\tLeft  *Node\n\tRight *Node\n}\n\nfunc Walk(n *Node, visit func(int)) {\n\tif n == nil {\n\t\treturn\n\t}\n\tWalk(n.Left, visit)\n\tvisit(n.Value)\n\tWalk(n.Right, visit)\n}"
+    }
+  ]
+}
