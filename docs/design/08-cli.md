@@ -1,6 +1,6 @@
 # Design: Command-Line Interface (Cobra)
 
-**Status:** Proposed
+**Status:** Proposed (Phase 0 and Phase 1 commands are implemented: `version`, `challenges list`, `challenges show`)
 **Plan reference:** Phase 0 and section 4.5 of the [development plan](../plans/DEVELOPMENT_PLAN.md)
 **Package:** `cmd/`
 **Depends on:** all other feature designs

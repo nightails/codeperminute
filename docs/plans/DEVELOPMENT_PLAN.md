@@ -144,7 +144,10 @@ codeperminute/
 ├── challenges/                 # Bundled challenge data (JSON), embedded with go:embed
 │   └── go/
 ├── docs/
-│   └── DEVELOPMENT_PLAN.md
+│   ├── design/                 # Feature design documents
+│   └── plans/
+│       ├── DEVELOPMENT_PLAN.md
+│       └── PHASE_1_IMPLEMENTATION_PLAN.md
 ├── .gitignore
 └── README.md
 ```
@@ -247,6 +250,11 @@ Each phase ends with a working, demonstrable state.
 - Implement `challenges list` and `challenges show <id>`.
 
 **Exit criteria:** Commands list and show challenges; invalid data files fail tests.
+
+**Phase 1 notes:**
+- Implemented with 18 Go challenges in six JSON files under `challenges/go/`, embedded via `challenges/embed.go`.
+- `codeperminute challenges list` supports `--lang`, `--difficulty`, `--category`, and `--json`; `codeperminute challenges show <id>` prints a challenge without starting a session.
+- The implementation plan and completion checklist are in [PHASE_1_IMPLEMENTATION_PLAN.md](PHASE_1_IMPLEMENTATION_PLAN.md).
 
 ### Phase 2: Typing engine and metrics (1.5 days)
 - Implement `session` state machine: apply keystroke, track position, record errors, handle backspace, detect completion.

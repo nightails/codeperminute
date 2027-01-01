@@ -84,6 +84,7 @@ Diagnostic logs are written to `$XDG_STATE_HOME/codeperminute/codeperminute.log`
 ## 🗺️ Roadmap
 
 - [x] Project plan
+- [x] Challenge catalog, validation, and browsing CLI
 - [ ] Typing engine and live metrics
 - [ ] Interactive terminal UI
 - [ ] Local history and statistics

@@ -17,7 +17,7 @@ Challenges are the text the user types. They are code snippets with a title, lan
 - JSON file format, embedded in the binary.
 - Loading, validation, and duplicate detection.
 - Listing, filtering, and lookup by ID.
-- Initial content: 15–20 Go challenges in Phase 1, growing to 50+ in Phase 7.
+- Initial content: 18 Go challenges in Phase 1, growing to 50+ in Phase 7.
 
 **Out of scope**
 
@@ -64,9 +64,12 @@ One JSON file per language and category group keeps files small and reviewable:
 ```
 challenges/
 └── go/
+    ├── algorithms.json
+    ├── concurrency.json
+    ├── errors.json
     ├── recursion.json
-    ├── syntax.json
-    └── stdlib.json
+    ├── stdlib.json
+    └── syntax.json
 ```
 
 Each file contains an array of challenges:
@@ -81,7 +84,7 @@ Each file contains an array of challenges:
       "category": "recursion",
       "difficulty": "medium",
       "title": "Recursive fibonacci",
-      "text": "func fib(n int) int {\n\tif n < 2 {\n\t\treturn n\n\t}\n\treturn fib(n-1) + fib(n-2)\n}"
+      "text": "func fib(n int) int {\n\tmemo := map[int]int{0: 0, 1: 1}\n\tvar f func(int) int\n\tf = func(x int) int {\n\t\tif v, ok := memo[x]; ok {\n\t\t\treturn v\n\t\t}\n\t\tmemo[x] = f(x-1) + f(x-2)\n\t\treturn memo[x]\n\t}\n\treturn f(n)\n}"
     }
   ]
 }

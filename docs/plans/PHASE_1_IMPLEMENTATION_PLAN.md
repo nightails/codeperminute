@@ -1,5 +1,6 @@
 # Phase 1 Implementation Plan: Challenge Model and Loader
 
+**Status:** Completed
 **Parent plan:** [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) — section 7, "Phase 1: Challenge model and loader"
 **Related designs:** [05-challenges.md](../design/05-challenges.md), [08-cli.md](../design/08-cli.md), [10-logging.md](../design/10-logging.md)
 **Goal:** Implement the challenge model, embedded JSON loader, validation, filtering, 15–20 starter Go challenges, and the `challenges list` / `challenges show <id>` commands.
@@ -49,7 +50,7 @@ cmd/
 ├── challenges_test.go
 └── root.go                   # modified: load catalog in PersistentPreRunE, register command
 docs/design/
-└── 05-challenges.md          # status Proposed -> Implemented after completion
+└── 05-challenges.md          # Status: Implemented
 ```
 
 ---
@@ -106,7 +107,7 @@ docs/design/
 
 ### Step 2 — Implement validation (`internal/challenge/validate.go`)
 
-1. Add a `ValidationError` that carries `File`, `ChallengeID`, and wraps the cause so `cmd/` can log design 10's "Challenge file invalid" event without parsing strings:
+1. Add a `ValidationError` that carries `File`, `ChallengeID`, and wraps the cause so `cmd/` can log design 10's "challenge file invalid" event without parsing strings:
    ```go
    type ValidationError struct {
        File        string
@@ -393,7 +394,7 @@ Reuse `runCLI` from `cmd/root_test.go`. Because Cobra flag values persist betwee
 
 Cover at least:
 - `challenges list` prints the header and 18 rows (assert line count / contains known IDs/titles).
-- `challenges list --lang go` returns all 18; `--difficulty easy` returns only easy challenges; `--category recursion` returns only recursion challenges; combined `--lang go --difficulty medium --category recursion` returns only `go-fib-recursive`.
+- `challenges list --lang go` returns all 18; `--difficulty easy` returns only easy challenges; `--category recursion` returns only recursion challenges; combined `--lang go --difficulty medium --category recursion` returns only the medium recursion challenges (`go-fib-recursive`, `go-tree-walk`).
 - `challenges list --json`: output unmarshals into `[]challenge.Challenge`, every entry has all fields, no trailing garbage.
 - `challenges list --lang rust` (no matches): plain output has header only; `--json` output is exactly `[]\n`; no error.
 - `challenges list --difficulty hardest` returns a `*usageError` with message containing `challenges list: unknown difficulty "hardest"`.
@@ -456,14 +457,14 @@ go test ./cmd/... -v
 
 ## 4. Definition of done (Phase 1)
 
-- [ ] `internal/challenge` exposes `Difficulty`, `Challenge`, `Catalog`, `Filter`, `Load`, and validation errors matching design 05 exactly.
-- [ ] `challenges/go/*.json` contains 18 valid Go challenges with `schema_version: 1`, covering all six categories and three difficulties.
-- [ ] `challenges list` supports `--lang`, `--difficulty`, `--category`, `--json` and deterministic ordering.
-- [ ] `challenges show <id>` prints title, metadata, and text in plain text; unknown IDs exit 1; bad args/flags exit 2.
-- [ ] Catalog load logs `DEBUG "challenge catalog loaded"` with `files` and `challenges`, and `ERROR "Challenge file invalid"` with `file`, `challenge_id`, `error`.
-- [ ] All tests pass, including bundled data tests and CLI tests; `go vet ./...`, `gofmt -l .`, and `golangci-lint run ./...` are clean.
-- [ ] `make build` produces a working binary demonstrating both commands.
-- [ ] `docs/design/05-challenges.md` status updated to `Implemented`.
+- [x] `internal/challenge` exposes `Difficulty`, `Challenge`, `Catalog`, `Filter`, `Load`, and validation errors matching design 05 exactly.
+- [x] `challenges/go/*.json` contains 18 valid Go challenges with `schema_version: 1`, covering all six categories and three difficulties.
+- [x] `challenges list` supports `--lang`, `--difficulty`, `--category`, `--json` and deterministic ordering.
+- [x] `challenges show <id>` prints title, metadata, and text in plain text; unknown IDs exit 1; bad args/flags exit 2.
+- [x] Catalog load logs `DEBUG "challenge catalog loaded"` with `files` and `challenges`, and `ERROR "challenge file invalid"` with `file`, `challenge_id`, `error`.
+- [x] All tests pass, including bundled data tests and CLI tests; `go vet ./...`, `gofmt -l .`, and `golangci-lint run ./...` are clean.
+- [x] `make build` produces a working binary demonstrating both commands.
+- [x] `docs/design/05-challenges.md` status updated to `Implemented`.
 
 ## 5. Out of scope for Phase 1
 
